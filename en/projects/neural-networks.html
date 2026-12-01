@@ -42,45 +42,51 @@
 <p class="intro-copy">This project brings together my practical AI coursework at ÉTS. The page evolves with each laboratory to document the methods I implemented, the experiments I ran and a small selection of representative results, without republishing full graded assignments or course resources.</p>
 
 <section class="lab-card">
-<div class="lab-head"><div class="lab-number">LAB 01</div><div class="lab-title"><h2>Neural networks and decision boundaries</h2><p>From performance metrics to the perceptron and then a multilayer network.</p></div></div>
-<p>The first laboratory starts with model evaluation through ROC and Precision–Recall curves, then progressively builds a perceptron, a reusable neural-network layer and finally a <strong>multilayer perceptron (MLP)</strong>.</p>
+<div class="lab-head"><div class="lab-number">LAB 01</div><div class="lab-title"><h2>Model evaluation and neural networks</h2><p>From classification metrics to building a multilayer network.</p></div></div>
+<p>The first laboratory combines evaluation of seven detectors from their confidence scores with progressive implementation of neural networks in NumPy. It explores both how to measure performance and how a model learns a decision boundary.</p>
 <ul>
-<li>Sigmoid perceptron and gradient-based weight updates.</li>
-<li>Reusable <code>Layer</code> abstraction and MLP forward/backward propagation.</li>
-<li>Comparison of architectures and learning rates.</li>
-<li>Visualization of a nonlinear decision boundary.</li>
-<li>Loss functions, holdout and k-fold validation utilities.</li>
+<li>Confusion matrices, ROC and precision–recall curves, ROC AUC and PR area as a recall-weighted sum of precision.</li>
+<li>Sigmoid perceptron, gradient calculation and weight updates.</li>
+<li>Reusable <code>Layer</code> abstraction and <strong>MLP</strong> with forward propagation and backpropagation.</li>
+<li>Comparison of six architecture/learning-rate settings; loss functions and holdout/k-fold validation protocols.</li>
 </ul>
+<div class="results"><strong>Evaluation:</strong> manually calculated ROC AUC values were verified against scikit-learn for all seven detectors, ranging from 0.600 to 0.908. On the eight nonlinearly separable samples, the single-layer model stabilized at 75% in the laboratory experiment, while several MLP configurations achieved 100% on those same samples.</div>
 <figure class="project-visual narrow">
-<img alt="Nonlinear decision boundary learned by a multilayer perceptron" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab1-decision-boundary.webp"/>
-<figcaption>Decision boundary learned by the MLP on the small laboratory dataset; the background regions correspond to the classes predicted by the network.</figcaption>
+<img alt="Reproduced nonlinear decision boundary for the 2-8-1 MLP" loading="lazy" src="../../assets/gpa671/lab1-mlp-boundary.svg"/>
+<figcaption>Decision boundary reproduced using the notebook's implementation and learned model. Colored regions represent predicted classes; the boundary corresponds to an output of 0.5.</figcaption>
 </figure>
-<div class="results"><strong>Representative result:</strong> several configurations reached 100% accuracy on the eight-sample dataset. The 2-8-1 network with a 0.5 learning rate reached this level after 2,777 epochs and was then used to generate the decision boundary above. This illustrates learning behaviour on a small teaching dataset rather than general model performance.</div>
+<figure class="project-visual">
+<img alt="Six MLP configurations with epoch counts and training accuracy" loading="lazy" src="../../assets/gpa671/lab1-mlp-configurations.svg"/>
+<figcaption>Comparison of the six tested configurations. The 2-8-1 MLP with a learning rate of 0.5 reached the stopping criterion in 2,777 epochs (200 consecutive epochs at 100%).</figcaption>
+</figure>
+<p>These results illustrate the MLP's ability to learn a nonlinear separation, not generalization to unseen data: the reported accuracy is measured on eight training examples.</p>
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-01" rel="noopener" target="_blank">View Lab 1 public sources on GitHub ↗</a>
 </section>
 
 <section class="lab-card">
-<div class="lab-head"><div class="lab-number">LAB 02</div><div class="lab-title"><h2>SVM, k-NN and Naive Bayes</h2><p>Comparing classification approaches and studying generalization.</p></div></div>
-<p>The second laboratory expands the work to several supervised-classification methods and larger datasets, with particular attention to hyperparameters, underfitting, overfitting and feature normalization.</p>
+<div class="lab-head"><div class="lab-number">LAB 02</div><div class="lab-title"><h2>SVM, k-NN and Naive Bayes</h2><p>Supervised classification, hyperparameter selection and numerical stability.</p></div></div>
+<p>The second laboratory compares classification methods on synthetic data, images (CIFAR-10 and MNIST) and tabular datasets. I implemented the RBF kernel, dual decision function, <strong>k-NN</strong> and <strong>Gaussian Naive Bayes</strong> in NumPy, and compared their behavior with scikit-learn.</p>
 <ul>
-<li>Soft-margin linear SVM, support vectors and the effect of <code>C</code>.</li>
-<li>RBF SVM, a manually implemented Gaussian kernel and the dual decision function.</li>
-<li>CIFAR-10 and MNIST experiments, including 10-class MNIST classification.</li>
-<li>NumPy implementation of k-NN, selection of <code>k</code> and feature normalization.</li>
-<li>Gaussian Naive Bayes implementation and numerical-stability experiments.</li>
+<li>Soft-margin linear SVM, slack variables, support vectors and the trade-off between margin and errors.</li>
+<li>Five-fold cross-validation and grid search for <code>C</code> and <code>γ</code>, with scaling refitted inside each fold.</li>
+<li>Linear/RBF comparison and 10-class MNIST classification with a one-vs-one strategy (45 binary classifiers).</li>
+<li>k-NN with uniform or distance-weighted voting; selection of <code>k</code> and feature scaling.</li>
+<li>Gaussian Naive Bayes: log-probability calculations to avoid numerical instability in products of densities.</li>
 </ul>
-
 <figure class="project-visual">
-<img alt="Comparison of three RBF SVM settings showing underfitting, selected model and overfitting" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab2-rbf-comparison.webp"/>
-<figcaption>Effect of <code>C</code> and <code>γ</code> on an RBF SVM: underfitting, selected configuration and overfitting. Circled samples are support vectors.</figcaption>
+<img alt="Three RBF SVM decision boundaries showing underfitting, the selected model and overfitting" loading="lazy" src="../../assets/gpa671/lab2-rbf-boundaries.svg"/>
+<figcaption>Decision boundaries reproduced with the three notebook configurations. The same 200 training samples are displayed for readability; scores and support-vector counts refer to the full splits. Outlined points are support vectors.</figcaption>
 </figure>
-
+<div class="results"><strong>Two moons:</strong> the selected cross-validated configuration (<code>C=1</code>, <code>γ=1</code>) achieved a five-fold mean accuracy of 93.9%, then 95.5% final test accuracy versus 88.5% for the linear model. On CIFAR-10, the best evaluated RBF and linear models achieved 46.7% and 36.8% test accuracy, respectively.</div>
 <figure class="project-visual narrow">
-<img alt="MNIST digit samples and normalized confusion matrix for a ten-class RBF SVM" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab2-mnist-results.webp"/>
-<figcaption>10-class MNIST classification: sample digits and the normalized confusion matrix obtained with the RBF SVM.</figcaption>
+<img alt="Normalized confusion matrix of the ten-class MNIST RBF SVM" loading="lazy" src="../../assets/gpa671/lab2-mnist-confusion.svg"/>
+<figcaption>Row-normalized confusion matrix reconstructed from the notebook's displayed values. On 10-class MNIST, the RBF SVM reached 95.2% test accuracy versus 91.9% for the linear SVM.</figcaption>
 </figure>
-
-<div class="results"><strong>Selected results:</strong> on the two-moons dataset, the RBF SVM reached 95.5% test accuracy versus 88.5% for the linear SVM. On 10-class MNIST, the RBF SVM reached 95.2% versus 91.9% for the linear model. On Wine with k-NN, normalization improved mean accuracy from 71.7% ± 2.7% to 95.8% ± 1.4% across 20 stratified splits.</div>
+<figure class="project-visual">
+<img alt="Comparison of mean k-NN accuracy with and without feature scaling" loading="lazy" src="../../assets/gpa671/lab2-wine-normalization.svg"/>
+<figcaption>On Wine, standardization improved mean accuracy from 71.7% ± 2.7% to 95.8% ± 1.4% across 20 stratified splits (mean ± standard deviation).</figcaption>
+</figure>
+<p>The final Iris comparison gave 96.8% ± 1.5% for distance-weighted k-NN and 95.7% ± 1.8% for Gaussian Naive Bayes across the same 20 splits. The experiments highlight kernel selection, feature scaling and experimental validation.</p>
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-02" rel="noopener" target="_blank">View Lab 2 public sources on GitHub ↗</a>
 </section>
 
