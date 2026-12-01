@@ -37,7 +37,7 @@
 
 <main class="article">
 <a class="back" href="../index.html#projects">← All projects</a>
-<h1>Artificial Intelligence — Learning &amp; Classification</h1>
+<h1>Artificial Intelligence — Machine Learning</h1>
 <p><strong>GPA671 — Introduction to Artificial Intelligence | ÉTS Montréal | Fall 2026</strong></p>
 <p class="intro-copy">This project brings together my practical AI coursework at ÉTS. The page evolves with each laboratory to document the methods I implemented, the experiments I ran and a small selection of representative results, without republishing full graded assignments or course resources.</p>
 
@@ -84,7 +84,31 @@
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-02" rel="noopener" target="_blank">View Lab 2 public sources on GitHub ↗</a>
 </section>
 
-<div class="future-note"><strong>Evolving structure:</strong> future laboratories will be added to this same page and to the <a href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671" rel="noopener" target="_blank"><code>gpa671/</code></a> directory using the same structure (<code>lab-03/</code>, <code>lab-04/</code>, etc.).</div>
+<section class="lab-card">
+<div class="lab-head"><div class="lab-number">LAB 03</div><div class="lab-title"><h2>Clustering and dimensionality reduction</h2><p>Unsupervised learning, image compression and face recognition.</p></div></div>
+<p>The third laboratory explores methods for grouping unlabeled data and reducing feature dimensionality. I implemented <strong>K-means</strong> and the core operations of <strong>principal component analysis (PCA)</strong> using NumPy, then compared classification approaches on the Olivetti Faces dataset.</p>
+<ul>
+<li>Random and distance-weighted initialization, point assignments, centroid updates and objective tracking.</li>
+<li>Multiple restarts to reduce the risk of converging to a poor local minimum.</li>
+<li>K-means RGB color quantization: comparing palettes of 2 to 16 colors and the loss of visual detail.</li>
+<li>PCA from the training covariance matrix: eigenvalues, explained variance, projection and reconstruction.</li>
+<li>Comparison of Gaussian Naive Bayes on raw pixels, PCA followed by Gaussian Naive Bayes, and linear discriminant analysis (LDA).</li>
+</ul>
+<figure class="project-visual">
+<img alt="K-means objective over iterations for random and distance-weighted initialization" loading="lazy" src="../../assets/gpa671/lab3-kmeans-convergence.svg"/>
+<figcaption>Convergence on the 1,200 synthetic points: better-distributed initial centers can lead to a much lower objective. Curves reproduced using the laboratory code.</figcaption>
+</figure>
+<div class="results"><strong>Clustering:</strong> in the restart experiment, the objective J fell from 6,392.69 with a single fit to 1,864.65 with five restarts, a reduction of 70.8%. J is the sum of squared distances to assigned centroids, not classification accuracy.</div>
+<figure class="project-visual">
+<img alt="Accuracy comparison of Gaussian Naive Bayes on raw pixels, PCA with 10 components and Gaussian Naive Bayes, and LDA" loading="lazy" src="../../assets/gpa671/lab3-pca-lda-comparison.svg"/>
+<figcaption>Olivetti Faces results, using 40% of the images for training and 60% for testing. Chart redrawn from the notebook's recorded values.</figcaption>
+</figure>
+<div class="results"><strong>Dimensionality reduction and classification:</strong> Gaussian Naive Bayes reached 52.9% accuracy on the 4,096 raw pixels and 67.1% after PCA projection onto 10 components. LDA reached 91.2% in this experiment. As the component count was selected using the test set, these results are exploratory rather than independent validation.</div>
+<p>The experiments illustrate the effect of initialization on K-means and the distinction between a representation that maximizes variance (PCA) and a supervised method that emphasizes class separation (LDA).</p>
+<a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-03" rel="noopener" target="_blank">View Lab 3 public sources on GitHub ↗</a>
+</section>
+
+<div class="future-note"><strong>Evolving structure:</strong> future laboratories will be added to this same page and to the <a href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671" rel="noopener" target="_blank"><code>gpa671/</code></a> directory using the same structure (<code>lab-04/</code>, etc.).</div>
 
 <h2>Academic attribution</h2>
 <p><strong>Course instructor:</strong> Mohamad Forouzanfar.<br/><strong>Laboratory instructor:</strong> Aymen Daoud.<br/><strong>Institution:</strong> École de technologie supérieure (ÉTS Montréal), GPA671, Fall 2026.</p>
