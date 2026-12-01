@@ -42,45 +42,51 @@
 <p class="intro-copy">Ce projet regroupe mes travaux pratiques en intelligence artificielle réalisés à l’ÉTS. La page évolue au fil des laboratoires afin de présenter les méthodes implémentées, les expérimentations et quelques résultats représentatifs, sans republier les énoncés complets ni les ressources pédagogiques du cours.</p>
 
 <section class="lab-card">
-<div class="lab-head"><div class="lab-number">LABO 01</div><div class="lab-title"><h2>Réseaux de neurones et frontières de décision</h2><p>Des métriques de performance au perceptron, puis au réseau multicouche.</p></div></div>
-<p>Le premier laboratoire part de l’évaluation de modèles avec les courbes ROC et Precision–Recall, puis construit progressivement un perceptron, une couche de neurones réutilisable et enfin un <strong>réseau multicouche (MLP)</strong>.</p>
+<div class="lab-head"><div class="lab-number">LABO 01</div><div class="lab-title"><h2>Évaluation de modèles et réseaux de neurones</h2><p>Des métriques de classification à la construction d’un réseau multicouche.</p></div></div>
+<p>Le premier laboratoire combine l’évaluation de sept détecteurs à partir de leurs scores de confiance et l’implémentation progressive de réseaux de neurones avec NumPy. L’objectif est de comprendre à la fois comment mesurer les performances et comment un modèle apprend une frontière de décision.</p>
 <ul>
-<li>Perceptron à activation sigmoïde et mise à jour des poids.</li>
-<li>Classe <code>Layer</code> et MLP avec propagation directe et rétropropagation.</li>
-<li>Comparaison de plusieurs architectures et taux d’apprentissage.</li>
-<li>Visualisation d’une frontière de décision non linéaire.</li>
-<li>Fonctions de perte, holdout et validation croisée k-fold.</li>
+<li>Calcul des matrices de confusion, des courbes ROC et précision-rappel, de l’AUC et de l’aire PR par somme pondérée des variations de rappel.</li>
+<li>Perceptron sigmoïde, calcul du gradient et mise à jour des poids.</li>
+<li>Classe <code>Layer</code> réutilisable et <strong>MLP</strong> avec propagation directe et rétropropagation.</li>
+<li>Comparaison de six architectures et taux d’apprentissage ; fonctions de perte et protocoles holdout/k-fold.</li>
 </ul>
+<div class="results"><strong>Évaluation :</strong> l’AUC ROC calculée manuellement est vérifiée avec scikit-learn pour les sept détecteurs ; elle va de 0,600 à 0,908. Sur le jeu de huit exemples non linéairement séparables, le modèle monocouche se stabilise à 75 % dans l’expérience du laboratoire, tandis que plusieurs configurations MLP atteignent 100 % sur ces mêmes exemples.</div>
 <figure class="project-visual narrow">
-<img alt="Frontière de décision non linéaire apprise par un réseau multicouche MLP" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab1-decision-boundary.webp"/>
-<figcaption>Frontière de décision apprise par le MLP sur le petit jeu de données du laboratoire : les zones de fond correspondent aux classes prédites par le réseau.</figcaption>
+<img alt="Frontière de décision non linéaire reproduite pour le MLP 2-8-1" loading="lazy" src="../assets/gpa671/lab1-mlp-boundary.svg"/>
+<figcaption>Frontière reproduite avec les poids appris en utilisant le code et les paramètres du notebook. Les zones colorées correspondent aux classes prédites, et la courbe à la sortie 0,5.</figcaption>
 </figure>
-<div class="results"><strong>Résultat représentatif :</strong> plusieurs configurations atteignent 100 % d’exactitude sur le jeu de huit exemples. Le réseau 2-8-1 avec un taux d’apprentissage de 0,5 atteint ce niveau après 2 777 époques et sert ensuite à produire la frontière de décision ci-dessus. Ce résultat illustre le comportement du modèle sur ce jeu pédagogique et ne constitue pas une mesure de performance générale.</div>
+<figure class="project-visual">
+<img alt="Comparaison des six configurations MLP, nombre d’époques et exactitude d’entraînement" loading="lazy" src="../assets/gpa671/lab1-mlp-configurations.svg"/>
+<figcaption>Comparaison des six configurations testées. Le MLP 2-8-1 à taux d’apprentissage 0,5 atteint le critère d’arrêt en 2 777 époques (200 époques consécutives à 100 %).</figcaption>
+</figure>
+<p>Ces résultats illustrent la capacité du MLP à apprendre une séparation non linéaire. Ils ne constituent pas une mesure de généralisation, car les exactitudes présentées sont calculées sur les huit exemples d’entraînement.</p>
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-01" rel="noopener" target="_blank">Voir les sources publiques du labo 1 sur GitHub ↗</a>
 </section>
 
 <section class="lab-card">
-<div class="lab-head"><div class="lab-number">LABO 02</div><div class="lab-title"><h2>SVM, k-NN et Naive Bayes</h2><p>Comparer plusieurs approches de classification et étudier leur généralisation.</p></div></div>
-<p>Le deuxième laboratoire élargit l’étude à plusieurs méthodes de classification supervisée et à des jeux de données plus importants, avec une attention particulière aux hyperparamètres, au sous-apprentissage, au sur-apprentissage et à la normalisation.</p>
+<div class="lab-head"><div class="lab-number">LABO 02</div><div class="lab-title"><h2>SVM, k-NN et Naive Bayes</h2><p>Classification supervisée, choix des hyperparamètres et stabilité numérique.</p></div></div>
+<p>Le deuxième laboratoire compare des méthodes de classification sur des données synthétiques, des images (CIFAR-10 et MNIST) et des jeux tabulaires. J’ai implémenté le noyau RBF et la fonction de décision duale, ainsi que les classificateurs <strong>k-NN</strong> et <strong>Gaussian Naive Bayes</strong> avec NumPy, puis vérifié leurs comportements avec scikit-learn.</p>
 <ul>
-<li>SVM linéaire à marge souple, vecteurs de support et influence de <code>C</code>.</li>
-<li>SVM à noyau RBF, noyau gaussien calculé à la main et formulation duale.</li>
-<li>Expérimentations sur CIFAR-10 et MNIST, dont une classification MNIST à 10 classes.</li>
-<li>k-NN implémenté avec NumPy, choix de <code>k</code> et étude de la normalisation.</li>
-<li>Gaussian Naive Bayes implémenté avec NumPy et étude de sa stabilité numérique.</li>
+<li>SVM linéaire à marge souple, variables d’écart, vecteurs de support et compromis entre marge et erreurs.</li>
+<li>Validation croisée à cinq plis et recherche en grille de <code>C</code> et <code>γ</code>, avec normalisation recalculée dans chaque pli.</li>
+<li>Comparaison linéaire/RBF et classification MNIST à 10 classes par stratégie un-contre-un (45 classificateurs binaires).</li>
+<li>k-NN avec vote uniforme ou pondération par la distance ; choix de <code>k</code> et effet de l’échelle des caractéristiques.</li>
+<li>Gaussian Naive Bayes : calcul en log-probabilités pour éviter les instabilités des produits de densités.</li>
 </ul>
-
 <figure class="project-visual">
-<img alt="Comparaison de trois réglages SVM RBF montrant sous-apprentissage, meilleur compromis et sur-apprentissage" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab2-rbf-comparison.webp"/>
-<figcaption>Influence de <code>C</code> et <code>γ</code> sur un SVM RBF : sous-apprentissage, réglage retenu et sur-apprentissage. Les points entourés correspondent aux vecteurs de support.</figcaption>
+<img alt="Trois frontières SVM RBF illustrant le sous-apprentissage, le modèle retenu et le sur-apprentissage" loading="lazy" src="../assets/gpa671/lab2-rbf-boundaries.svg"/>
+<figcaption>Frontières de décision reproduites avec les trois configurations du notebook. Un même sous-échantillon de 200 points d’entraînement est affiché pour la lisibilité ; les scores et nombres de vecteurs de support concernent les ensembles complets. Les points cerclés sont des vecteurs de support.</figcaption>
 </figure>
-
+<div class="results"><strong>Two moons :</strong> le réglage retenu par validation croisée (<code>C=1</code>, <code>γ=1</code>) obtient 93,9 % en moyenne sur les cinq plis, puis 95,5 % au test final contre 88,5 % pour le modèle linéaire. Sur CIFAR-10, les meilleurs modèles évalués atteignent respectivement 46,7 % (RBF) et 36,8 % (linéaire) au test.</div>
 <figure class="project-visual narrow">
-<img alt="Exemples de chiffres MNIST et matrice de confusion normalisée d'un SVM RBF à dix classes" loading="lazy" src="https://raw.githubusercontent.com/SoheybM/SoheybM.github.io/main/assets/gpa671/lab2-mnist-results.webp"/>
-<figcaption>Classification MNIST à 10 classes : exemples du jeu de chiffres et matrice de confusion normalisée obtenue avec le SVM RBF.</figcaption>
+<img alt="Matrice de confusion normalisée du SVM RBF sur les dix classes MNIST" loading="lazy" src="../assets/gpa671/lab2-mnist-confusion.svg"/>
+<figcaption>Matrice normalisée par classe réelle, reconstruite à partir des valeurs affichées dans le notebook. Sur MNIST à 10 classes, le SVM RBF atteint 95,2 % d’exactitude test contre 91,9 % pour le SVM linéaire.</figcaption>
 </figure>
-
-<div class="results"><strong>Quelques résultats :</strong> sur le jeu « two moons », le SVM RBF atteint 95,5 % d’exactitude test contre 88,5 % pour le SVM linéaire. Sur MNIST à 10 classes, le SVM RBF atteint 95,2 % contre 91,9 % pour le modèle linéaire. Sur Wine avec k-NN, la normalisation fait passer l’exactitude moyenne de 71,7 % ± 2,7 % à 95,8 % ± 1,4 % sur 20 partitions stratifiées.</div>
+<figure class="project-visual">
+<img alt="Comparaison de l’exactitude moyenne du k-NN avec et sans normalisation" loading="lazy" src="../assets/gpa671/lab2-wine-normalization.svg"/>
+<figcaption>Sur Wine, la standardisation améliore l’exactitude moyenne de 71,7 % ± 2,7 % à 95,8 % ± 1,4 % sur 20 partitions stratifiées (moyenne ± écart-type).</figcaption>
+</figure>
+<p>La comparaison finale sur Iris donne 96,8 % ± 1,5 % pour le k-NN pondéré et 95,7 % ± 1,8 % pour Gaussian Naive Bayes sur les mêmes 20 partitions. Les expériences mettent en évidence l’importance du choix du noyau, de la normalisation et de la validation expérimentale.</p>
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-02" rel="noopener" target="_blank">Voir les sources publiques du labo 2 sur GitHub ↗</a>
 </section>
 
