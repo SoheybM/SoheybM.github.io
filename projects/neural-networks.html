@@ -37,7 +37,7 @@
 
 <main class="article">
 <a class="back" href="../index.html#projects">← Tous les projets</a>
-<h1>Intelligence artificielle — apprentissage et classification</h1>
+<h1>Intelligence artificielle — apprentissage automatique</h1>
 <p><strong>GPA671 — Introduction à l’intelligence artificielle | ÉTS Montréal | Automne 2026</strong></p>
 <p class="intro-copy">Ce projet regroupe mes travaux pratiques en intelligence artificielle réalisés à l’ÉTS. La page évolue au fil des laboratoires afin de présenter les méthodes implémentées, les expérimentations et quelques résultats représentatifs, sans republier les énoncés complets ni les ressources pédagogiques du cours.</p>
 
@@ -84,7 +84,31 @@
 <a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-02" rel="noopener" target="_blank">Voir les sources publiques du labo 2 sur GitHub ↗</a>
 </section>
 
-<div class="future-note"><strong>Structure évolutive :</strong> les prochains laboratoires seront ajoutés sur cette même page et dans le dossier <a href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671" rel="noopener" target="_blank"><code>gpa671/</code></a>, avec la même organisation (<code>lab-03/</code>, <code>lab-04/</code>, etc.).</div>
+<section class="lab-card">
+<div class="lab-head"><div class="lab-number">LABO 03</div><div class="lab-title"><h2>Regroupement et réduction de dimensionnalité</h2><p>Apprentissage non supervisé, compression d’images et reconnaissance de visages.</p></div></div>
+<p>Le troisième laboratoire étudie les méthodes permettant de regrouper des données sans étiquettes et de réduire leur dimension. J’ai implémenté les <strong>K-moyennes</strong> et les opérations principales de l’<strong>analyse en composantes principales (PCA)</strong> avec NumPy, puis comparé plusieurs approches de classification sur le jeu Olivetti Faces.</p>
+<ul>
+<li>Initialisations aléatoire et pondérée par les distances, affectation des points, mise à jour des centroïdes et suivi de la fonction objectif.</li>
+<li>Relances multiples pour limiter le risque de convergence vers un minimum local.</li>
+<li>Quantification des couleurs RGB par K-moyennes : comparaison de palettes de 2 à 16 couleurs et de la perte de détails visuels.</li>
+<li>PCA à partir de la covariance des données d’entraînement : valeurs propres, variance expliquée, projection et reconstruction.</li>
+<li>Comparaison entre Gaussian Naive Bayes sur les pixels bruts, PCA suivie de Gaussian Naive Bayes et analyse discriminante linéaire (LDA).</li>
+</ul>
+<figure class="project-visual">
+<img alt="Évolution du coût des K-moyennes avec une initialisation aléatoire et une initialisation pondérée par les distances" loading="lazy" src="../assets/gpa671/lab3-kmeans-convergence.svg"/>
+<figcaption>Convergence sur les 1 200 points synthétiques : une initialisation mieux répartie peut conduire à un coût beaucoup plus faible. Courbes reproduites à partir du code du laboratoire.</figcaption>
+</figure>
+<div class="results"><strong>Regroupement :</strong> dans l’expérience de relances, le coût J passe de 6 392,69 avec un seul entraînement à 1 864,65 avec cinq relances, soit une diminution de 70,8 %. Le coût mesure la somme des distances au carré aux centroïdes, et non une exactitude de classification.</div>
+<figure class="project-visual">
+<img alt="Comparaison de l’exactitude de Gaussian Naive Bayes sur les pixels bruts, PCA à 10 composantes avec Gaussian Naive Bayes et LDA" loading="lazy" src="../assets/gpa671/lab3-pca-lda-comparison.svg"/>
+<figcaption>Résultats sur Olivetti Faces, avec 40 % des images pour l’entraînement et 60 % pour le test. Graphique redessiné à partir des valeurs enregistrées dans le notebook.</figcaption>
+</figure>
+<div class="results"><strong>Réduction de dimensionnalité et classification :</strong> Gaussian Naive Bayes atteint 52,9 % d’exactitude sur les 4 096 pixels bruts et 67,1 % après projection PCA sur 10 composantes. La LDA atteint 91,2 % lors de cette expérience. Le nombre de composantes ayant été choisi sur le jeu de test, ces résultats restent exploratoires et ne constituent pas une validation indépendante.</div>
+<p>Les expérimentations illustrent l’effet de l’initialisation sur les K-moyennes et l’intérêt de distinguer une représentation qui maximise la variance (PCA) d’une méthode supervisée qui privilégie la séparation des classes (LDA).</p>
+<a class="source-link" href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671/lab-03" rel="noopener" target="_blank">Voir les sources publiques du labo 3 sur GitHub ↗</a>
+</section>
+
+<div class="future-note"><strong>Structure évolutive :</strong> les prochains laboratoires seront ajoutés sur cette même page et dans le dossier <a href="https://github.com/SoheybM/SoheybM.github.io/tree/main/gpa671" rel="noopener" target="_blank"><code>gpa671/</code></a>, avec la même organisation (<code>lab-04/</code>, etc.).</div>
 
 <h2>Crédits pédagogiques</h2>
 <p><strong>Enseignant :</strong> Mohamad Forouzanfar.<br/><strong>Chargé de laboratoire :</strong> Aymen Daoud.<br/><strong>Établissement :</strong> ÉTS Montréal, GPA671, automne 2026.</p>
