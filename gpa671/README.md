@@ -8,7 +8,8 @@ This directory is organized so that future laboratories can be added without cha
 
 - `lab-01/` — performance metrics, perceptrons and multilayer neural networks
 - `lab-02/` — SVM, k-nearest neighbours and Gaussian Naive Bayes
-- future work will follow the same pattern: `lab-03/`, `lab-04/`, etc.
+- `lab-03/` — K-means clustering, image color quantization, PCA and LDA
+- future work will follow the same pattern: `lab-04/`, etc.
 
 Each laboratory contains:
 - a short README describing the technical scope and selected results;
