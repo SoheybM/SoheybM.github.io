@@ -6,3 +6,4 @@ seaborn
 tqdm
 ipywidgets
 tensorflow
+scikit-image
